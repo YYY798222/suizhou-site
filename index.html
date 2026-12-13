@@ -144,18 +144,18 @@ border:1px solid rgba(239,231,214,.3);background:rgba(239,231,214,.08);color:#ef
 <div class="gallery">
 
 <article class="card c1">
-<a class="frame" data-i="0"><img src="https://aka.doubaocdn.com/s/ZJBabGUalu" alt="芭提雅外海，日落把海面照成一条金线，远处一艘帆船" loading="eager"><span class="zoom">＋</span></a>
-<div class="cap"><span class="no">01</span><div><h3>光铺到脚边</h3><p>船在远处只剩一个影子，太阳沉下去的时候，海面上那条金线一路铺到了船舷边。</p></div></div>
+<a class="frame" data-i="0"><img src="img/01.jpg" alt="鱼鳞云压着落日，一艘三桅船浮在海平线上，水面上拖着一条金光" loading="eager" width="1500" height="2000" decoding="async"><span class="zoom">＋</span></a>
+<div class="cap"><span class="no">01</span><div><h3>云先亮，船后亮</h3><p>太阳其实已经沉到云背后去了，天还亮着，一条一条的云像鱼鳞。船在那头小得只剩个影子，身上的灯倒先开了。</p></div></div>
 </article>
 
 <article class="card c2">
-<a class="frame" data-i="1"><img src="https://aka.doubaocdn.com/s/IkAFEuWe4O" alt="一艘三桅帆船停在落日正中，太阳落在两根桅杆之间" loading="eager"><span class="zoom">＋</span></a>
-<div class="cap"><span class="no">02</span><div><h3>桅杆之间</h3><p>等了几分钟，就为了太阳正好落进两根桅杆的缝隙里。差一点，就偏出去了。</p></div></div>
+<a class="frame" data-i="1"><img src="img/02.jpg" alt="落日与三桅船平齐，海面拉出一条金色的光路，帆都收着" loading="eager" width="1500" height="2000" decoding="async"><span class="zoom">＋</span></a>
+<div class="cap"><span class="no">02</span><div><h3>船停在光里</h3><p>等它挪到跟船差不多高的地方才按快门。帆全收着，桅杆空空的——正因为空着，才看得出太阳有多低。</p></div></div>
 </article>
 
 <article class="card c3">
-<a class="frame" data-i="2"><img src="https://aka.doubaocdn.com/s/yfSq3k95Lw" alt="夜里从船上回望码头，一圈灯串围成圆环，远处海面还有余晖" loading="eager"><span class="zoom">＋</span></a>
-<div class="cap"><span class="no">03</span><div><h3>回头看岸</h3><p>天黑之后回望码头，灯串围成一个圈，把海也圈了进去。</p></div></div>
+<a class="frame" data-i="2"><img src="img/03.jpg" alt="入夜码头，草穗扎的圆环与鸟笼灯串在前景，圆环里框着远处亮灯的木船和最后一点橘色天光" loading="eager" width="1500" height="2000" decoding="async"><span class="zoom">＋</span></a>
+<div class="cap"><span class="no">03</span><div><h3>用一圈草穗把海框住</h3><p>码头木板路上挂着草穗扎的圆环，旁边是一串鸟笼样的灯。站到圈后面去，圈里剩下的，就只有还没黑透的海和一条亮着灯回来的船。</p></div></div>
 </article>
 
 </div>
@@ -193,12 +193,13 @@ border:1px solid rgba(239,231,214,.3);background:rgba(239,231,214,.08);color:#ef
 <script>
 (function(){
 var items=[
- {b:"https://aka.doubaocdn.com/s/vPUrw6VORv",n:"01",t:"光铺到脚边",d:"芭提雅外海 · 日落"},
- {b:"https://aka.doubaocdn.com/s/W2BqpWuL5T",n:"02",t:"桅杆之间",d:"芭提雅外海 · 日落"},
- {b:"https://aka.doubaocdn.com/s/qwlKVdOCzU",n:"03",t:"回头看岸",d:"芭提雅码头 · 入夜"}
+ {b:"originals/01.jpg",n:"01",t:"云先亮，船后亮",d:"芭提雅外海 · 日落"},
+ {b:"originals/02.jpg",n:"02",t:"船停在光里",d:"芭提雅外海 · 日落"},
+ {b:"originals/03.jpg",n:"03",t:"用一圈草穗把海框住",d:"芭提雅码头 · 入夜"}
 ];
 var lb=document.getElementById('lb'),im=document.getElementById('lbImg'),
 no=document.getElementById('lbNo'),tt=document.getElementById('lbT'),dd=document.getElementById('lbD'),cur=0;
+im.onerror=function(){var s=im.src;if(s.indexOf('/originals/')>-1){im.src=s.replace('/originals/','/img/')}};
 function show(i){cur=(i+items.length)%items.length;var o=items[cur];im.src=o.b;no.textContent=o.n;tt.textContent=o.t;dd.textContent=o.d}
 function open(i){show(i);lb.classList.add('on');document.body.style.overflow='hidden'}
 function close(){lb.classList.remove('on');document.body.style.overflow=''}
